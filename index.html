@@ -4,97 +4,375 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="不動産での独立を目指す挑戦と、ホームページ制作の作品を発信しています。">
-  <title>ホームページギャラリー919</title>
+  <title>Enami | 挑戦の記録とWeb制作</title>
   <style>
+    :root {
+      --ink: #202b35;
+      --muted: #69747c;
+      --paper: #f5f3ee;
+      --white: #fff;
+      --line: #e5e1d9;
+      --accent: #c56743;
+      --accent-dark: #9c482d;
+      --blue: #334d5c;
+      --serif: Georgia, "Yu Mincho", "Hiragino Mincho ProN", serif;
+      --sans: "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+    }
+
     * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
     body {
       margin: 0;
-      color: #243044;
-      background: #f5f7fb;
-      font-family: "Noto Sans JP", sans-serif;
-      line-height: 1.8;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: var(--sans);
+      line-height: 1.85;
     }
-    header {
-      padding: 54px 20px 42px;
-      color: white;
-      text-align: center;
-      background: linear-gradient(135deg, #f47b45, #c83c89);
+
+    a { color: inherit; }
+
+    .wrap {
+      width: min(1080px, calc(100% - 40px));
+      margin-inline: auto;
     }
-    header h1 { margin: 0; font-size: clamp(2rem, 7vw, 3.4rem); }
-    header p { margin: 8px 0 0; }
-    main { width: min(900px, 92%); margin: 36px auto; }
-    section {
-      margin: 24px 0;
-      padding: 28px;
-      border-radius: 18px;
-      background: white;
-      box-shadow: 0 8px 28px #20305012;
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 76px;
+      border-bottom: 1px solid var(--line);
     }
-    h2 { margin-top: 0; color: #a83276; }
-    .button {
-      display: inline-block;
-      margin-top: 12px;
-      padding: 11px 20px;
-      border-radius: 999px;
-      color: white;
-      background: #c83c89;
-      font-weight: bold;
+
+    .brand {
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      letter-spacing: .08em;
       text-decoration: none;
     }
-    .youtube { background: #d92727; }
-    .qr {
-      display: block;
-      width: min(280px, 100%);
-      height: auto;
-      margin: 18px auto 0;
-      border: 1px solid #eee;
-      border-radius: 12px;
+
+    nav { display: flex; gap: 26px; }
+
+    nav a {
+      color: var(--muted);
+      font-size: .88rem;
+      text-decoration: none;
     }
-    footer { padding: 22px; color: #687386; text-align: center; }
+
+    nav a:hover { color: var(--accent-dark); }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 48px;
+      align-items: center;
+      padding-block: 92px 82px;
+    }
+
+    .eyebrow {
+      color: var(--accent-dark);
+      font-size: .76rem;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    h1 {
+      max-width: 650px;
+      margin-bottom: 22px;
+      font-family: var(--serif);
+      font-size: clamp(2.6rem, 6vw, 5rem);
+      font-weight: 500;
+      letter-spacing: .03em;
+      line-height: 1.25;
+    }
+
+    .hero-copy {
+      max-width: 570px;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    .hero-art {
+      min-height: 310px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      border-radius: 48% 48% 12px 12px;
+      color: #f7eee5;
+      background:
+        radial-gradient(circle at 70% 28%, #d89b72 0 7%, transparent 7.5%),
+        radial-gradient(circle at 28% 68%, #71838a 0 13%, transparent 13.5%),
+        linear-gradient(145deg, #344c58, #202b35 72%);
+    }
+
+    .hero-art span {
+      padding: 22px;
+      font-family: var(--serif);
+      font-size: clamp(1.5rem, 3vw, 2.25rem);
+      letter-spacing: .1em;
+      text-align: center;
+    }
+
+    .button {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 48px;
+      padding: 10px 20px;
+      border: 1px solid var(--ink);
+      border-radius: 3px;
+      color: var(--white);
+      background: var(--ink);
+      font-size: .9rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: .2s ease;
+    }
+
+    .button:hover {
+      border-color: var(--accent-dark);
+      background: var(--accent-dark);
+    }
+
+    .button-quiet {
+      color: var(--ink);
+      background: transparent;
+    }
+
+    .button-quiet:hover { color: var(--white); }
+
+    .button-row { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .section {
+      padding-block: 68px;
+      border-top: 1px solid var(--line);
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      align-items: end;
+      margin-bottom: 28px;
+    }
+
+    .section-heading h2 {
+      margin-bottom: 0;
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 500;
+    }
+
+    .section-heading p {
+      max-width: 450px;
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: .92rem;
+    }
+
+    .activity-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .activity {
+      display: flex;
+      flex-direction: column;
+      min-height: 250px;
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--white);
+    }
+
+    .activity .number {
+      color: var(--accent);
+      font-family: var(--serif);
+      font-size: .9rem;
+      letter-spacing: .12em;
+    }
+
+    .activity h3 {
+      margin: 14px 0 10px;
+      font-family: var(--serif);
+      font-size: 1.6rem;
+      font-weight: 500;
+    }
+
+    .activity p {
+      margin-bottom: 22px;
+      color: var(--muted);
+    }
+
+    .activity .button { align-self: flex-start; margin-top: auto; }
+
+    .feature {
+      display: grid;
+      grid-template-columns: 1fr .8fr;
+      gap: 42px;
+      align-items: center;
+      padding: 34px;
+      border-radius: 6px;
+      color: #f8f6f1;
+      background: var(--blue);
+    }
+
+    .feature h2 {
+      font-family: var(--serif);
+      font-size: clamp(1.7rem, 4vw, 2.5rem);
+      font-weight: 500;
+      line-height: 1.35;
+    }
+
+    .feature p { color: #e0e6e7; }
+
+    .feature .eyebrow { color: #e9b18d; }
+
+    .qr-box {
+      padding: 20px;
+      border-radius: 4px;
+      color: var(--ink);
+      background: var(--white);
+      text-align: center;
+    }
+
+    .qr-box img {
+      display: block;
+      width: min(230px, 100%);
+      height: auto;
+      margin: 0 auto 12px;
+    }
+
+    .qr-box p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .82rem;
+    }
+
+    .note {
+      margin-top: 14px;
+      color: #e0e6e7;
+      font-size: .82rem;
+    }
+
+    footer {
+      padding: 28px 0;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .82rem;
+    }
+
+    @media (max-width: 700px) {
+      .wrap { width: min(100% - 28px, 540px); }
+      .topbar { min-height: 64px; }
+      nav { gap: 14px; }
+      nav a { font-size: .78rem; }
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding-block: 62px 52px;
+      }
+      .hero-art { min-height: 220px; }
+      .section { padding-block: 48px; }
+      .section-heading { display: block; }
+      .section-heading p { margin-top: 10px; }
+      .activity-grid, .feature { grid-template-columns: 1fr; }
+      .activity { min-height: 0; }
+      .feature { padding: 24px; gap: 24px; }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <h1>ホームページギャラリー919</h1>
-    <p>挑戦の記録と、ホームページ制作の作品を発信しています。</p>
-  </header>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="#">ENAMI / JOURNAL & WEB</a>
+      <nav aria-label="ページ内メニュー">
+        <a href="#activities">活動</a>
+        <a href="#youtube">YouTube</a>
+        <a href="#instagram">Instagram</a>
+      </nav>
+    </header>
 
-  <main>
-    <section>
-      <h2>営業マンの独立日記【仮称】</h2>
-      <p>
-        「営業マンの独立日記」へようこそ。会社員として働きながら、
-        不動産での独立を目指す営業マンの挑戦を記録するチャンネルです。
-      </p>
-      <p>
-        地方自治体から民間企業の営業職へとキャリアを変えてきた経験をもとに、
-        宅建への挑戦、営業で学んだこと、キャリアや収入アップ、自己投資について発信しています。
-        著名人の言葉や考えから学んだことも、自分なりに実践しながら紹介します。
-      </p>
-      <p>
-        うまくいったことだけでなく、迷いや失敗も含めて、独立に向けたリアルな過程を
-        本編動画やショート動画でお届けします。
-        独立やキャリアアップを目指す方と、一緒に一歩ずつ進んでいけたら嬉しいです。
-      </p>
-      <a class="button youtube"
-         href="https://www.youtube.com/channel/UCaXpArPmDqq3NneZM8uesCw"
-         target="_blank" rel="noopener">
-        YouTubeチャンネルを見る
-      </a>
-    </section>
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow">A personal journal & web gallery</p>
+          <h1>挑戦を記録し、<br>Webで伝える。</h1>
+          <p class="hero-copy">
+            不動産での独立を目指す日々と、ホームページ制作の作品。
+            それぞれの活動を、動画とデザインで発信しています。
+          </p>
+          <div class="button-row">
+            <a class="button" href="#activities">活動を見る</a>
+            <a class="button button-quiet" href="#instagram">制作作品を見る</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="挑戦とWeb制作を表すビジュアル">
+          <span>日々の挑戦を、<br>かたちに。</span>
+        </div>
+      </section>
 
-    <section>
-      <h2>WEBの入口【仮称】</h2>
-      <p>
-        ホームページ制作の作品を投稿しています。
-        個人事業主や小さな会社のホームページを中心に、デザインやレイアウトをご紹介。
-        「ホームページを作ると、こんな雰囲気になるんだ」と感じてもらえる投稿をお届けします。
-      </p>
-      <p>InstagramでQRコードを読み取ってご覧ください。</p>
-      <img class="qr" src="homepagegallery919_qr.png" alt="InstagramプロフィールのQRコード">
-    </section>
-  </main>
+      <section class="section" id="activities">
+        <div class="section-heading">
+          <h2>ふたつの活動</h2>
+          <p>独立に向けた学びの記録と、Web制作の作品紹介をお届けします。</p>
+        </div>
 
-  <footer>© ホームページギャラリー919</footer>
+        <div class="activity-grid">
+          <article class="activity" id="youtube">
+            <span class="number">01 / JOURNAL</span>
+            <h3>営業マンの独立日記【仮称】</h3>
+            <p>
+              会社員として働きながら、不動産での独立を目指す挑戦を記録。
+              宅建、営業、キャリア、自己投資について、迷いや失敗も含めて発信します。
+            </p>
+            <a class="button"
+               href="https://www.youtube.com/channel/UCaXpArPmDqq3NneZM8uesCw"
+               target="_blank" rel="noopener">
+              YouTubeチャンネルを見る
+            </a>
+          </article>
+
+          <article class="activity" id="instagram">
+            <span class="number">02 / WEB DESIGN</span>
+            <h3>WEBの入口【仮称】</h3>
+            <p>
+              個人事業主や小さな会社のホームページを中心に、
+              制作したデザインやレイアウトを紹介しています。
+            </p>
+            <a class="button button-quiet" href="#instagram-qr">Instagramを見る</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="instagram-qr">
+        <div class="feature">
+          <div>
+            <p class="eyebrow">Web design gallery</p>
+            <h2>ホームページの<br>デザインと可能性を紹介。</h2>
+            <p>
+              「ホームページを作ると、こんな雰囲気になるんだ」と
+              感じてもらえる作品を投稿しています。
+            </p>
+            <p class="note">QRコードを別の端末で読み取るとInstagramを開けます。</p>
+          </div>
+          <div class="qr-box">
+            <img src="homepagegallery919_qr.png" alt="InstagramプロフィールのQRコード">
+            <p>Instagram<br>WEBの入口【仮称】</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>© 2026 ENAMI · Journal & Web Gallery</p>
+    </footer>
+  </div>
 </body>
 </html>
