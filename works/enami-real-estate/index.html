@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Enami不動産のホームページ制作イメージです。">
+<title>Enami不動産｜ホームページ制作イメージ</title>
+</head>
+<body>
+<div style="padding:10px 5%;background:#f6f4f0;color:#5b625f;text-align:center;font-size:12px">ホームページ制作イメージ（デモ）</div>
+<style>
+/* Enami不動産 トップページデザイン */
+.enami-site {
+  color: #292e33;
+  font-family: "Noto Sans JP", sans-serif;
+}
+.enami-site a { text-decoration: none; }
+.enami-header {
+  background: #fff;
+  padding: 18px 5%;
+  border-bottom: 1px solid #e9e6e0;
+}
+.enami-logo {
+  color: #142d43;
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 25px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+.enami-logo small {
+  display: block;
+  font-family: sans-serif;
+  font-size: 10px;
+  letter-spacing: 4px;
+  font-weight: 400;
+  margin-top: 2px;
+}
+.enami-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 25px;
+  align-items: center;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+.enami-nav a { color: #263746; }
+.enami-hero {
+  min-height: 620px;
+  display: flex;
+  align-items: center;
+  background:
+    linear-gradient(90deg, rgba(13,31,46,.70), rgba(13,31,46,.12)),
+    url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2200&q=85") center/cover;
+  padding: 90px 9%;
+  color: white;
+}
+.enami-hero-inner { max-width: 720px; }
+.enami-eyebrow {
+  font-size: 11px;
+  letter-spacing: 4px;
+  margin-bottom: 28px;
+  color: #e5d7bd;
+}
+.enami-hero h1 {
+  color: white;
+  font-size: clamp(34px, 5vw, 58px);
+  line-height: 1.55;
+  letter-spacing: .08em;
+  font-weight: 500;
+  margin-bottom: 25px;
+}
+.enami-hero p {
+  color: white;
+  font-size: 15px;
+  line-height: 2.2;
+  letter-spacing: .06em;
+}
+.enami-button {
+  display: inline-block;
+  padding: 16px 30px;
+  background: #b49a73;
+  color: white !important;
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin: 22px 12px 0 0;
+  transition: .25s;
+}
+.enami-button:hover { background: #8e7654; }
+.enami-button-outline {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,.8);
+}
+.enami-section {
+  padding: 100px 8%;
+}
+.enami-inner { max-width: 1120px; margin: auto; }
+.enami-section-title {
+  color: #17344b;
+  font-family: Georgia, serif;
+  font-size: 35px;
+  letter-spacing: 3px;
+  font-weight: 400;
+  margin-bottom: 12px;
+}
+.enami-section-sub {
+  color: #a58c68;
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-bottom: 42px;
+}
+.enami-concept {
+  background: #f6f4f0;
+  text-align: center;
+}
+.enami-concept-text {
+  max-width: 760px;
+  margin: auto;
+  font-size: 16px;
+  line-height: 2.5;
+  color: #50565a;
+}
+.enami-service {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+.enami-service-card {
+  position: relative;
+  min-height: 330px;
+  padding: 45px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  color: white;
+  background-size: cover;
+  background-position: center;
+}
+.enami-buy {
+  background-image: linear-gradient(0deg,rgba(12,29,42,.82),rgba(12,29,42,.05)),url("https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1000&q=80");
+}
+.enami-sell {
+  background-image: linear-gradient(0deg,rgba(12,29,42,.82),rgba(12,29,42,.05)),url("https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1000&q=80");
+}
+.enami-service-card h3 {
+  color: white;
+  font-size: 27px;
+  font-weight: 400;
+  letter-spacing: 2px;
+  margin: 0 0 12px;
+}
+.enami-service-card p {
+  color: white;
+  font-size: 13px;
+  line-height: 2;
+}
+.enami-service-card a {
+  color: white;
+  font-size: 12px;
+  letter-spacing: 2px;
+  border-bottom: 1px solid #d8c6a8;
+  padding-bottom: 8px;
+  width: fit-content;
+  margin-top: 12px;
+}
+.enami-property { background: #f6f4f0; }
+.enami-property-card {
+  background: white;
+  border: 1px solid #e9e4dc;
+  padding: 35px;
+  text-align: center;
+}
+.enami-property-card p { line-height: 2; color: #686868; }
+.enami-property-label {
+  color: #a58c68;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+.enami-reasons {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 35px;
+}
+.enami-reason {
+  border-top: 1px solid #b49a73;
+  padding-top: 25px;
+}
+.enami-reason strong {
+  color: #b49a73;
+  font-family: Georgia,serif;
+  font-size: 30px;
+  font-weight: 400;
+}
+.enami-reason h3 {
+  color: #17344b;
+  font-size: 18px;
+  font-weight: 500;
+  margin: 15px 0;
+}
+.enami-reason p {
+  color: #666;
+  font-size: 13px;
+  line-height: 2;
+}
+.enami-company {
+  background: #f6f4f0;
+}
+.enami-company-box {
+  max-width: 760px;
+  margin: auto;
+}
+.enami-company-row {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  border-bottom: 1px solid #dedbd5;
+  padding: 18px 10px;
+  font-size: 14px;
+}
+.enami-company-row strong { color: #17344b; font-weight: 500; }
+.enami-contact {
+  background: #17344b;
+  text-align: center;
+  color: white;
+}
+.enami-contact .enami-section-title { color: white; }
+.enami-contact p { color: #e2e6e8; line-height: 2.2; }
+.enami-footer {
+  background: #102638;
+  color: #d7dce0;
+  padding: 35px 8%;
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+@media(max-width:700px) {
+  .enami-header { padding: 18px 6%; }
+  .enami-header .wp-block-columns { gap: 12px; }
+  .enami-nav { justify-content: flex-start; gap: 14px; font-size: 10px; }
+  .enami-hero { min-height: 540px; padding: 65px 7%; }
+  .enami-hero h1 { font-size: 34px; }
+  .enami-section { padding: 70px 7%; }
+  .enami-service, .enami-reasons { grid-template-columns: 1fr; }
+  .enami-service-card { min-height: 300px; padding: 30px; }
+  .enami-section-title { font-size: 29px; }
+  .enami-company-row { grid-template-columns: 100px 1fr; gap: 10px; font-size: 12px; }
+}
+
+/* Contact Form 7用の装飾。GitHub Pagesではフォーム自体は動作しません。 */
+.enami-contact .wpcf7 {
+  width: 100%;
+  max-width: 680px;
+  margin: 45px auto 0;
+}
+.enami-contact .wpcf7-form p {
+  margin: 0 0 24px;
+  text-align: left;
+}
+.enami-contact .wpcf7-form label {
+  display: block;
+  color: #ffffff;
+  font-size: 16px;
+  line-height: 1.7;
+}
+.enami-contact .wpcf7-form input[type="text"],
+.enami-contact .wpcf7-form input[type="email"],
+.enami-contact .wpcf7-form input[type="tel"],
+.enami-contact .wpcf7-form select,
+.enami-contact .wpcf7-form textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 8px;
+  padding: 13px 15px;
+  border: 1px solid #d8d4ca;
+  border-radius: 2px;
+  background: #ffffff;
+  color: #263746;
+  font-size: 15px;
+}
+.enami-contact .wpcf7-form textarea { min-height: 150px; }
+.enami-contact .wpcf7-form .wpcf7-acceptance label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+.enami-contact .wpcf7-form input[type="submit"] {
+  display: block;
+  margin: 30px auto 0;
+  padding: 15px 42px;
+  border: none;
+  border-radius: 2px;
+  background: #c8b99b;
+  color: #1b3549;
+  font-size: 15px;
+  cursor: pointer;
+}
+.enami-contact .wpcf7-form input[type="submit"]:hover { background: #e0d5c1; }
+.enami-contact .required-mark {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 2px;
+  background: #c8b99b;
+  color: #263746;
+  font-size: 11px;
+  font-weight: 600;
+  vertical-align: middle;
+}
+body { margin: 0; }
+.enami-site, .enami-site * { box-sizing: border-box; }
+.enami-site .wp-block-columns { display: flex; align-items: center; gap: 24px; }
+.enami-site .wp-block-column { min-width: 0; }
+.enami-site .enami-form-notice {
+  max-width: 680px;
+  margin: 40px auto 0;
+  padding: 16px;
+  border: 1px solid #c8b99b;
+  color: #fff;
+  font-size: 14px;
+}
+@media(max-width:700px) {
+  .enami-site .wp-block-columns {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+</style>
+
+<div class="wp-block-group alignfull enami-site">
+<div class="wp-block-group alignfull enami-header">
+<div class="wp-block-columns are-vertically-aligned-center">
+<div class="wp-block-column" style="flex-basis:38%">
+<div class="enami-logo">Enami不動産<small>REAL ESTATE</small></div>
+</div>
+<div class="wp-block-column" style="flex-basis:62%">
+<nav class="enami-nav">
+<a href="#concept">CONCEPT</a>
+<a href="#service">SERVICE</a>
+<a href="#property">PROPERTY</a>
+<a href="#company">COMPANY</a>
+<a href="#contact">CONTACT</a>
+</nav>
+</div>
+</div>
+</div>
+
+<section class="enami-hero">
+<div class="enami-hero-inner">
+<div class="enami-eyebrow">ENAMI REAL ESTATE</div>
+<h1>住まいの売買に、<br>確かな安心を。</h1>
+<p>大切な住まいとの出会いを、丁寧に。<br>購入も、売却も、一人ひとりに寄り添う不動産パートナー。</p>
+<a class="enami-button" href="#buy">物件を購入したい</a>
+<a class="enami-button enami-button-outline" href="#sell">不動産を売却したい</a>
+</div>
+</section>
+
+<div id="concept" class="wp-block-group alignfull enami-section enami-concept">
+<h2 class="wp-block-heading has-text-align-center enami-section-title">CONCEPT</h2>
+<p class="has-text-align-center enami-section-sub">私たちの想い</p>
+<p class="has-text-align-center enami-concept-text">不動産の売買は、人生の大きな節目となる選択です。<br>だからこそ、私たちは一つひとつのご相談に真摯に向き合い、<br>お客様の想いや背景まで大切にしたご提案を心がけます。<br>地域に根差した身近なパートナーとして、<br>住まいに関する一歩を丁寧にお手伝いいたします。</p>
+</div>
+
+<div id="service" class="wp-block-group alignfull enami-section">
+<h2 class="wp-block-heading has-text-align-center enami-section-title">SERVICE</h2>
+<p class="has-text-align-center enami-section-sub">購入も、売却も。</p>
+<div class="enami-service">
+<div class="enami-service-card enami-buy" id="buy">
+<h3>BUY</h3>
+<p>理想の住まい探しを、丁寧にサポート。<br>ご希望やライフスタイルに合わせた住まいをご提案します。</p>
+<a href="#contact">購入のご相談はこちら →</a>
+</div>
+<div class="enami-service-card enami-sell" id="sell">
+<h3>SELL</h3>
+<p>大切な不動産の売却を、安心できるプロセスで。<br>査定から販売活動まで、丁寧にお手伝いします。</p>
+<a href="#contact">売却のご相談はこちら →</a>
+</div>
+</div>
+</div>
+
+<style>
+.enami-sell-guide {
+  background: #17344b;
+  color: #fff;
+  padding: 85px 8%;
+}
+.enami-sell-guide-inner { max-width: 1120px; margin: auto; }
+.enami-sell-guide-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+.enami-sell-guide-heading span {
+  display: block;
+  color: #d0b991;
+  font-size: 11px;
+  letter-spacing: 4px;
+  margin-bottom: 15px;
+}
+.enami-sell-guide-heading h2 {
+  color: #fff;
+  font-size: clamp(27px, 4vw, 38px);
+  font-weight: 400;
+  letter-spacing: 2px;
+  line-height: 1.6;
+}
+.enami-sell-guide-heading p {
+  color: #e0e5e8;
+  font-size: 14px;
+  line-height: 2.2;
+}
+.enami-sell-steps {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+  margin: 45px 0;
+}
+.enami-sell-step {
+  border-top: 1px solid #b49a73;
+  padding: 24px 12px;
+}
+.enami-sell-step span {
+  color: #d0b991;
+  font-family: Georgia,serif;
+  font-size: 28px;
+}
+.enami-sell-step h3 {
+  color: #fff;
+  font-size: 17px;
+  font-weight: 500;
+  margin: 15px 0 10px;
+}
+.enami-sell-step p {
+  color: #dce2e6;
+  font-size: 13px;
+  line-height: 2;
+}
+.enami-sell-guide-cta {
+  text-align: center;
+  margin-top: 35px;
+}
+.enami-sell-guide-cta p {
+  color: #e0e5e8;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+.enami-sell-guide-cta a {
+  display: inline-block;
+  background: #b49a73;
+  color: #fff;
+  padding: 17px 38px;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+.enami-sell-guide-cta a:hover { background: #967d59; }
+@media(max-width:700px) {
+  .enami-sell-guide { padding: 65px 7%; }
+  .enami-sell-steps { grid-template-columns: 1fr; gap: 5px; }
+  .enami-sell-step { padding: 20px 5px; }
+}
+</style>
+
+<section class="enami-sell-guide">
+<div class="enami-sell-guide-inner">
+<div class="enami-sell-guide-heading">
+<span>SELL YOUR PROPERTY</span>
+<h2>不動産の売却を、<br>安心できるパートナーと。</h2>
+<p>大切な不動産だからこそ、納得できる売却を。<br>初めての方にも分かりやすく、丁寧にサポートします。</p>
+</div>
+<div class="enami-sell-steps">
+<div class="enami-sell-step">
+<span>01</span>
+<h3>まずはご相談</h3>
+<p>売却の理由やご希望をお聞かせください。まだ売却を決めていない段階でもご相談いただけます。</p>
+</div>
+<div class="enami-sell-step">
+<span>02</span>
+<h3>査定・販売計画</h3>
+<p>物件の状況や周辺相場などを確認し、売却価格や販売方法をご提案します。</p>
+</div>
+<div class="enami-sell-step">
+<span>03</span>
+<h3>販売・お引き渡し</h3>
+<p>購入希望者との調整から契約、お引き渡しまで、取引の進行をサポートします。</p>
+</div>
+</div>
+<div class="enami-sell-guide-cta">
+<p>査定だけでも、お気軽にご相談ください。</p>
+<a href="#contact">売却・査定について相談する →</a>
+</div>
+</div>
+</section>
+
+<div id="property" class="wp-block-group alignfull enami-section enami-property">
+<h2 class="wp-block-heading has-text-align-center enami-section-title">PROPERTY</h2>
+<p class="has-text-align-center enami-section-sub">おすすめ物件</p>
+
+<style>
+.enami-property-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 35px;
+}
+.enami-property-item {
+  background: #fff;
+  border: 1px solid #e8e3da;
+  overflow: hidden;
+}
+.enami-property-item img {
+  display: block;
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+}
+.enami-property-item-content { padding: 25px; }
+.enami-property-item-label {
+  color: #a58c68;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+.enami-property-item h3 {
+  color: #17344b;
+  font-size: 19px;
+  font-weight: 500;
+  margin: 12px 0;
+}
+.enami-property-item p {
+  color: #666;
+  font-size: 13px;
+  line-height: 2;
+}
+.enami-property-item a {
+  display: inline-block;
+  color: #17344b;
+  font-size: 12px;
+  border-bottom: 1px solid #b49a73;
+  padding-bottom: 6px;
+  margin-top: 8px;
+}
+@media(max-width:700px) {
+  .enami-property-grid { grid-template-columns: 1fr; }
+}
+</style>
+
+<div class="enami-property-grid">
+<div class="enami-property-item">
+<img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80" alt="新築戸建てのイメージ">
+<div class="enami-property-item-content">
+<div class="enami-property-item-label">NEW HOUSE</div>
+<h3>新築戸建て</h3>
+<p>新しい暮らしを始める住まい探し。ご希望のエリアや条件に合わせてご紹介します。</p>
+<a href="#contact">購入について相談する →</a>
+</div>
+</div>
+<div class="enami-property-item">
+<img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80" alt="中古戸建てのイメージ">
+<div class="enami-property-item-content">
+<div class="enami-property-item-label">USED HOUSE</div>
+<h3>中古戸建て</h3>
+<p>住まいの選択肢を広げる中古住宅。建物や周辺環境も含めてご相談いただけます。</p>
+<a href="#contact">購入について相談する →</a>
+</div>
+</div>
+<div class="enami-property-item">
+<img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80" alt="土地のイメージ">
+<div class="enami-property-item-content">
+<div class="enami-property-item-label">LAND</div>
+<h3>土地</h3>
+<p>理想の住まいづくりは土地探しから。用途やご希望に合わせた土地探しをサポートします。</p>
+<a href="#contact">土地探しを相談する →</a>
+</div>
+</div>
+</div>
+</div>
+
+<div class="wp-block-group alignfull enami-section">
+<h2 class="wp-block-heading has-text-align-center enami-section-title">OUR STRENGTH</h2>
+<p class="has-text-align-center enami-section-sub">Enami不動産が大切にすること</p>
+<div class="enami-reasons">
+<div class="enami-reason">
+<strong>01</strong>
+<h3>丁寧なヒアリング</h3>
+<p>ご希望だけでなく、その背景にある想いや将来の暮らしまでお伺いし、納得できる選択を一緒に考えます。</p>
+</div>
+<div class="enami-reason">
+<strong>02</strong>
+<h3>分かりやすいご説明</h3>
+<p>不動産取引に関する専門的な内容も、できるだけ分かりやすく、誠実にご説明します。</p>
+</div>
+<div class="enami-reason">
+<strong>03</strong>
+<h3>一貫したサポート</h3>
+<p>ご相談から物件探し・売却活動・お引き渡しまで、お客様に寄り添ってサポートします。</p>
+</div>
+</div>
+</div>
+
+<div id="company" class="wp-block-group alignfull enami-section enami-company">
+<h2 class="wp-block-heading has-text-align-center enami-section-title">COMPANY</h2>
+<p class="has-text-align-center enami-section-sub">会社概要</p>
+<div class="enami-company-box">
+<div class="enami-company-row"><strong>会社名</strong><span>Enami不動産</span></div>
+<div class="enami-company-row"><strong>事業内容</strong><span>不動産売買仲介</span></div>
+<div class="enami-company-row"><strong>所在地</strong><span>所在地：公開前に設定</span></div>
+<div class="enami-company-row"><strong>営業時間</strong><span>9:00〜18:00</span></div>
+<div class="enami-company-row"><strong>定休日</strong><span>火曜日・水曜日</span></div>
+<div class="enami-company-row"><strong>免許番号</strong><span>免許番号：公開前に設定</span></div>
+</div>
+</div>
+
+<div id="contact" class="wp-block-group alignfull enami-section enami-contact">
+<h2 class="wp-block-heading has-text-align-center enami-section-title">CONTACT</h2>
+<p class="has-text-align-center enami-section-sub">お問い合わせ・ご相談</p>
+<p class="has-text-align-center">不動産の購入・売却について、お気軽にご相談ください。<br>お客様の状況に合わせて、丁寧にお話をお伺いします。</p>
+<p class="enami-form-notice">このページは制作イメージです。お問い合わせフォームは動作しません。</p>
+</div>
+
+<footer class="enami-footer">
+<div class="enami-logo" style="color:white">Enami不動産</div>
+<p>住まいの売買に、確かな安心を。</p>
+<p>© Enami Real Estate. All Rights Reserved.</p>
+</footer>
+</div>
+</body>
+</html>
