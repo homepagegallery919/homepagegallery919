@@ -6,6 +6,7 @@
 <meta name="description" content="WEBの入口｜個人事業主や小規模法人向けのホームページ制作。制作イメージや事例をご紹介します。">
 <meta name="theme-color" content="#f6f3ec">
 <title>WEBの入口｜想いが伝わるホームページを。</title>
+
 <style>
 :root {
   --ink: #173b35;
@@ -212,6 +213,13 @@ a {
   transform: rotate(-2deg);
 }
 
+/* 画像を使う1・2枚目は同じ幅にする */
+.slide:first-child .browser,
+.slide:nth-child(2) .browser {
+  width: min(100%, 360px);
+  margin: 0 auto;
+}
+
 .browser-bar {
   height: 33px;
   background: #f0f0eb;
@@ -244,14 +252,17 @@ a {
   overflow: hidden;
 }
 
-.mock.shop {
+/* 実画像は正方形で枠内に表示 */
+.mock.shop,
+.mock.site-image {
   height: auto;
   aspect-ratio: 1 / 1;
   padding: 0;
   background: #fff;
 }
 
-.mock.shop img {
+.mock.shop img,
+.mock.site-image img {
   display: block;
   width: 100%;
   height: 100%;
@@ -359,7 +370,7 @@ a {
 
 .dots button.active { background: var(--green); }
 
-/* 各セクション */
+/* セクション共通 */
 .section { padding: 86px 0; }
 
 .section-head {
@@ -390,6 +401,7 @@ a {
   font-size: 13px;
 }
 
+/* 制作実績 */
 .works { background: var(--white); }
 
 .cards {
@@ -422,7 +434,7 @@ a {
 .card:nth-child(2) .card-art { background: #e1e9dd; }
 .card:nth-child(3) .card-art { background: #eee0dc; }
 
-/* 1枚目と2枚目の画像を正方形にする */
+/* 1枚目と2枚目の画像枠を正方形にする */
 .card:nth-child(-n+2) .card-art {
   height: auto;
   aspect-ratio: 1 / 1;
@@ -513,6 +525,7 @@ a {
   font-size: 11px;
 }
 
+/* 制作の流れ */
 .flow {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -541,6 +554,7 @@ a {
   margin: 0;
 }
 
+/* SNS */
 .social {
   background: var(--green);
   color: #fffdf8;
@@ -588,9 +602,7 @@ a {
   border-radius: 12px;
 }
 
-.ytbox strong {
-  font: 500 21px var(--serif);
-}
+.ytbox strong { font: 500 21px var(--serif); }
 
 .ytbox p {
   font-size: 11px;
@@ -605,6 +617,7 @@ a {
   white-space: nowrap;
 }
 
+/* フッター */
 .footer {
   padding: 28px 0;
   border-top: 1px solid var(--line);
@@ -635,6 +648,7 @@ a {
 .delay-2 { transition-delay: .2s; }
 .delay-3 { transition-delay: .3s; }
 
+/* モバイル */
 @media (max-width: 780px) {
   .wrap { width: min(100% - 34px, 580px); }
 
@@ -657,10 +671,7 @@ a {
 
   .hero-copy { font-size: 13px; }
 
-  .visual {
-    min-height: 500px;
-  }
-
+  .visual { min-height: 500px; }
   .slides { height: 445px; }
 
   .visual:before {
@@ -670,11 +681,12 @@ a {
   }
 
   .mock { height: 260px; padding: 24px; }
-  .mock.shop { height: auto; }
+  .mock.shop,
+  .mock.site-image { height: auto; }
+
   .mock h3 { font-size: 22px; }
 
   .section { padding: 65px 0; }
-
   .section-head { display: block; }
   .section-intro { margin-top: 12px; }
 
@@ -737,26 +749,9 @@ a {
     transform: none;
   }
 }
-.slide:nth-child(2) .browser {
-  width: min(100%, 360px);
-  margin: 0 auto;
-}
-
-.slide:nth-child(2) .mock.site-image {
-  height: auto;
-  aspect-ratio: 1 / 1;
-  padding: 0;
-  background: #fff;
-}
-
-.slide:nth-child(2) .mock.site-image img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
 </style>
 </head>
+
 <body>
 <div class="topline"></div>
 
@@ -799,27 +794,27 @@ a {
 
           <article class="slide">
             <div class="browser">
-              <div class="browser-bar"><i></i><i></i><i></i><span>your-service.jp</span></div>
-              <div class="mock cafe">
-                <div class="mock-brand">GREEN TABLE</div>
-                <h3>いつもの毎日に<br>やさしいごはん。</h3>
-                <p>素材を大切にした、街の小さなカフェ。</p>
-                <span class="mock-btn">メニューを見る</span>
+              <div class="browser-bar"><i></i><i></i><i></i><span>aone-construction.jp</span></div>
+              <div class="mock site-image">
+                <img src="株式会社青嶺建設.png" alt="青嶺建設のホームページ制作サンプル">
+              </div>
+            </div>
+            <div class="slide-caption"><strong>青嶺建設（サンプル）</strong><span>制作実績 02</span></div>
+          </article>
+
+          <article class="slide">
+            <div class="browser">
+              <div class="browser-bar"><i></i><i></i><i></i><span>your-studio.jp</span></div>
+              <div class="mock studio">
+                <div class="mock-brand">SLOW DAYS STUDIO</div>
+                <h3>あなたらしさを、<br>デザインに。</h3>
+                <p>伝えたい想いを、心地よいデザインで。</p>
+                <span class="mock-btn">コンセプト</span>
                 <div class="mock-art"></div>
               </div>
             </div>
-            <div class="slide-caption"><strong>サービス紹介サイト</strong><span>Design idea 02</span></div>
+            <div class="slide-caption"><strong>ブランド・教室サイト</strong><span>Design idea 03</span></div>
           </article>
-
-         <article class="slide">
-  <div class="browser">
-    <div class="browser-bar"><i></i><i></i><i></i><span>aone-construction.jp</span></div>
-    <div class="mock site-image">
-      <img src="株式会社青嶺建設.png" alt="青嶺建設のホームページ制作サンプル">
-    </div>
-  </div>
-  <div class="slide-caption"><strong>青嶺建設（サンプル）</strong><span>制作実績 02</span></div>
-</article>
         </div>
 
         <div class="slider-controls">
