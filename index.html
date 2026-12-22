@@ -737,6 +737,24 @@ a {
     transform: none;
   }
 }
+.slide:nth-child(2) .browser {
+  width: min(100%, 360px);
+  margin: 0 auto;
+}
+
+.slide:nth-child(2) .mock.site-image {
+  height: auto;
+  aspect-ratio: 1 / 1;
+  padding: 0;
+  background: #fff;
+}
+
+.slide:nth-child(2) .mock.site-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
 </style>
 </head>
 <body>
@@ -793,19 +811,15 @@ a {
             <div class="slide-caption"><strong>サービス紹介サイト</strong><span>Design idea 02</span></div>
           </article>
 
-          <article class="slide">
-            <div class="browser">
-              <div class="browser-bar"><i></i><i></i><i></i><span>your-studio.jp</span></div>
-              <div class="mock studio">
-                <div class="mock-brand">SLOW DAYS STUDIO</div>
-                <h3>あなたらしさを、<br>デザインに。</h3>
-                <p>伝えたい想いを、心地よいデザインで。</p>
-                <span class="mock-btn">コンセプト</span>
-                <div class="mock-art"></div>
-              </div>
-            </div>
-            <div class="slide-caption"><strong>ブランド・教室サイト</strong><span>Design idea 03</span></div>
-          </article>
+         <article class="slide">
+  <div class="browser">
+    <div class="browser-bar"><i></i><i></i><i></i><span>aone-construction.jp</span></div>
+    <div class="mock site-image">
+      <img src="株式会社青嶺建設.png" alt="青嶺建設のホームページ制作サンプル">
+    </div>
+  </div>
+  <div class="slide-caption"><strong>青嶺建設（サンプル）</strong><span>制作実績 02</span></div>
+</article>
         </div>
 
         <div class="slider-controls">
