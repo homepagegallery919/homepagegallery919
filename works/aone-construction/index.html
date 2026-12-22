@@ -1,0 +1,372 @@
+<!doctype html> <html lang="ja"> <head> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1"> <title>青嶺建設｜ホームページ制作サンプル</title>
+<style>
+/* ===== 青嶺建設 トップページ（サンプル）v2 ===== */
+body:has(.aone) .entry-header{display:none;}
+body:has(.aone) .site-content > .ast-container{max-width:100%;padding:0;display:block;}
+body:has(.aone) #primary{margin:0;padding:0;width:100%;}
+body:has(.aone) .ast-article-single,
+body:has(.aone) .ast-separate-container .ast-article-single{padding:0 !important;margin:0 !important;background:transparent;}
+body:has(.aone) .entry-content > *{margin-bottom:0;}
+
+.aone{--c-dark:#2b2f33;--c-mid:#5a6169;--c-light:#f3f5f7;--c-accent:#3fa7d6;--c-accent-bg:#e8f4fb;
+  font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Meiryo",sans-serif;color:var(--c-dark);line-height:1.8;
+  width:100vw;margin-left:calc(50% - 50vw);overflow:hidden;}
+.aone *{box-sizing:border-box;}
+.aone h1,.aone h2,.aone h3,.aone p,.aone ul,.aone ol{margin:0;padding:0;}
+.aone ul,.aone ol{list-style:none;}
+.aone a{text-decoration:none;}
+.aone .inner{max-width:1100px;margin:0 auto;padding:0 24px;}
+.aone section{padding:96px 0;}
+.aone .label{display:block;font-size:13px;letter-spacing:.2em;color:var(--c-accent);font-weight:700;margin-bottom:8px;}
+.aone .label::after{content:"";display:inline-block;width:40px;height:2px;background:var(--c-accent);vertical-align:middle;margin-left:12px;}
+.aone .ttl{font-size:32px;line-height:1.4;font-weight:700;margin-bottom:48px;}
+.aone .btn{display:inline-block;padding:16px 40px;background:var(--c-accent);color:#fff;font-weight:700;border-radius:4px;transition:.3s;border:2px solid var(--c-accent);}
+.aone .btn:hover{background:#2e8fbd;border-color:#2e8fbd;color:#fff;transform:translateY(-2px);}
+.aone .btn.line{background:transparent;border-color:#fff;}
+.aone .btn.line:hover{background:#fff;color:var(--c-dark);border-color:#fff;}
+
+/* ファーストビュー */
+.aone .hero{position:relative;min-height:680px;display:flex;align-items:center;color:#fff;padding:100px 0 130px;overflow:hidden;
+  background:linear-gradient(90deg,rgba(24,31,38,.88) 0%,rgba(24,31,38,.66) 52%,rgba(24,31,38,.30) 100%),url('https://images.unsplash.com/photo-1780445333413-5d2478bd1345?auto=format&fit=crop&w=2400&q=85') center 48%/cover no-repeat;}
+.aone .hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:70px;background:var(--c-accent-bg);clip-path:polygon(0 100%,100% 100%,100% 0);z-index:3;}
+.aone .hero .inner{position:relative;z-index:2;width:100%;}
+.aone .hero .txt{max-width:600px;}
+.aone .hero-art{display:none;}
+.aone .hero .sub{font-size:14px;letter-spacing:.3em;color:#9fd6ee;margin-bottom:16px;}
+.aone .hero h1{font-size:50px;line-height:1.4;font-weight:700;margin:0 0 24px;color:#fff;}
+.aone .hero p.lead{font-size:17px;margin-bottom:40px;color:#e6eaee;}
+.aone .hero .btns{display:flex;gap:16px;flex-wrap:wrap;}
+.aone .chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:36px;}
+.aone .chips span{font-size:12px;border:1px solid rgba(255,255,255,.3);padding:6px 14px;border-radius:30px;color:#d5dde3;}
+@keyframes aoneUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:none;}}
+.aone .hero .txt > *{animation:aoneUp .8s both;}
+.aone .hero .txt > *:nth-child(2){animation-delay:.15s;}
+.aone .hero .txt > *:nth-child(3){animation-delay:.3s;}
+.aone .hero .txt > *:nth-child(4){animation-delay:.45s;}
+.aone .hero .txt > *:nth-child(5){animation-delay:.6s;}
+
+/* 実績数字 */
+.aone .nums{padding:24px 0 48px;background:var(--c-accent-bg);}
+.aone .nums ul{display:grid;grid-template-columns:repeat(4,1fr);}
+.aone .nums li{text-align:center;padding:32px 12px;border-right:1px solid #cfe4f0;}
+.aone .nums li:last-child{border-right:0;}
+.aone .nums b{display:block;font-size:46px;line-height:1.2;color:var(--c-dark);}
+.aone .nums b small{font-size:18px;margin-left:2px;color:var(--c-accent);}
+.aone .nums span{font-size:14px;color:var(--c-mid);}
+
+/* カード・仮画像 */
+.aone .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;}
+.aone .card{background:#fff;border:1px solid #e3e7ea;border-radius:8px;overflow:hidden;transition:.3s;}
+.aone .card:hover{box-shadow:0 14px 32px rgba(0,0,0,.12);transform:translateY(-4px);}
+.aone .ph{position:relative;height:210px;overflow:hidden;background:#dfeaf1;}
+.aone .ph img.pic{width:100%;height:100%;display:block;object-fit:cover;transition:transform .6s;}
+.aone .card:hover .ph img.pic{transform:scale(1.07);}
+
+.aone .ph .badge{position:absolute;left:12px;top:12px;z-index:2;background:var(--c-accent);color:#fff;font-size:12px;font-weight:700;padding:4px 14px;border-radius:3px;letter-spacing:.05em;}
+.aone .card .body{padding:28px;}
+.aone .card h3{font-size:20px;margin-bottom:12px;}
+.aone .card p{font-size:15px;color:var(--c-mid);}
+.aone .card .go{display:inline-block;margin-top:16px;font-size:14px;font-weight:700;color:var(--c-accent);}
+
+/* 選ばれる理由 */
+.aone .reason{background:var(--c-light);}
+.aone .reason ul{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;}
+.aone .reason li{position:relative;background:#fff;padding:40px 28px;border-top:4px solid var(--c-accent);border-radius:0 0 8px 8px;box-shadow:0 4px 16px rgba(0,0,0,.05);}
+.aone .reason .no{position:absolute;right:20px;top:12px;font-size:60px;font-weight:700;color:#e3edf3;line-height:1;}
+.aone .reason .ico{width:64px;height:64px;border-radius:50%;background:var(--c-accent-bg);display:flex;align-items:center;justify-content:center;margin-bottom:20px;}
+.aone .reason .ico svg{width:32px;height:32px;stroke:var(--c-accent);stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+.aone .reason h3{font-size:20px;margin-bottom:12px;position:relative;}
+.aone .reason p{font-size:15px;color:var(--c-mid);position:relative;}
+
+/* 施工事例 */
+.aone .works .tag{display:inline-block;font-size:12px;background:var(--c-accent-bg);color:#237ba5;padding:2px 12px;border-radius:20px;margin-bottom:10px;}
+.aone .more{text-align:center;margin-top:48px;}
+
+/* 流れ */
+.aone .flow{background:var(--c-light);}
+.aone .flow ol{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;counter-reset:step;}
+.aone .flow li{counter-increment:step;background:#fff;padding:32px 18px 24px;border-radius:8px;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,.05);}
+.aone .flow li::before{content:counter(step);display:flex;align-items:center;justify-content:center;width:48px;height:48px;margin:0 auto 16px;border-radius:50%;background:var(--c-accent);color:#fff;font-size:20px;font-weight:700;}
+.aone .flow h3{font-size:17px;margin-bottom:8px;}
+.aone .flow p{font-size:13px;color:var(--c-mid);line-height:1.7;text-align:left;}
+
+/* お問い合わせ */
+.aone .contact{position:relative;overflow:hidden;color:#fff;text-align:center;
+  background:radial-gradient(circle at 20% 100%,rgba(63,167,214,.3),transparent 50%),linear-gradient(135deg,#1f2327,#2b2f33 60%,#394048);}
+.aone .contact .inner{position:relative;z-index:2;}
+.aone .contact .c-art{position:absolute;right:-40px;bottom:0;width:480px;aspect-ratio:560/520;height:auto;opacity:.45;z-index:1;}
+.aone .contact .ttl{color:#fff;}
+.aone .contact .lead{max-width:640px;margin:0 auto 36px;color:#d5dde3;}
+.aone .tel{display:block;font-size:44px;font-weight:700;color:#fff;margin-bottom:4px;letter-spacing:.03em;}
+.aone .tel:hover{color:#9fd6ee;}
+.aone .tel-note{font-size:14px;color:#b9c3cb;margin-bottom:32px;display:block;}
+.aone .info{background:#fff;padding:48px 0;font-size:14px;color:var(--c-mid);text-align:center;}
+.aone .info b{color:var(--c-dark);}
+
+/* タブレット・スマートフォン */
+@media (max-width:900px){
+  .aone .cards,.aone .reason ul{grid-template-columns:1fr;}
+  .aone .flow ol{grid-template-columns:1fr 1fr;}
+  .aone .nums ul{grid-template-columns:1fr 1fr;}
+  .aone .nums li:nth-child(2){border-right:0;}
+  .aone .nums li:nth-child(-n+2){border-bottom:1px solid #cfe4f0;}
+  .aone .hero-art{width:110vw;right:-30%;opacity:.3;}
+}
+@media (max-width:600px){
+  .aone section{padding:64px 0;}
+  .aone .ttl{font-size:25px;margin-bottom:32px;}
+  .aone .hero{min-height:560px;padding:72px 0 110px;}
+  .aone .hero h1{font-size:31px;}
+  .aone .hero p.lead{font-size:15px;}
+  .aone .btn{width:100%;text-align:center;}
+  .aone .flow ol{grid-template-columns:1fr;}
+  .aone .nums b{font-size:34px;}
+  .aone .tel{font-size:30px;}
+  .aone .contact .c-art{width:320px;right:-80px;}
+}
+</style> </head> <body style="margin:0">
+
+<div class="aone">
+
+  <!-- 仮画像用のイラスト部品（画面には表示されません） -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <pattern id="pw" width="18" height="16" patternUnits="userSpaceOnUse"><rect x="3" y="3" width="12" height="10" fill="#8fc9e4"/></pattern>
+      <pattern id="pg" width="24" height="28" patternUnits="userSpaceOnUse"><path d="M0 0H24M0 0V28" stroke="#3fa7d6" stroke-opacity=".35" stroke-width="1" fill="none"/></pattern>
+    </defs>
+
+    <!-- 店舗 -->
+    <symbol id="s-store" viewBox="0 0 400 240">
+      <rect width="400" height="240" fill="#dfeaf1"/>
+      <circle cx="330" cy="50" r="22" fill="#fff" opacity=".8"/>
+      <rect y="190" width="400" height="50" fill="#9aa5ad"/>
+      <rect x="90" y="80" width="220" height="110" fill="#f5f7f9"/>
+      <rect x="80" y="68" width="240" height="16" fill="#2b2f33"/>
+      <rect x="100" y="104" width="200" height="20" fill="#3fa7d6"/>
+      <rect x="108" y="134" width="92" height="56" fill="#8fc9e4"/>
+      <rect x="214" y="134" width="44" height="56" fill="#2b2f33"/>
+      <rect x="268" y="134" width="32" height="56" fill="#8fc9e4"/>
+      <rect x="160" y="88" width="80" height="10" fill="#2b2f33" opacity=".85"/>
+      <rect x="42" y="150" width="6" height="40" fill="#6b5a4a"/>
+      <circle cx="45" cy="140" r="26" fill="#7fb89a"/>
+      <circle cx="355" cy="170" r="16" fill="#7fb89a"/>
+      <rect x="352" y="176" width="6" height="14" fill="#6b5a4a"/>
+    </symbol>
+
+    <!-- 工場 -->
+    <symbol id="s-factory" viewBox="0 0 400 240">
+      <rect width="400" height="240" fill="#e3e8ec"/>
+      <rect y="195" width="400" height="45" fill="#8d98a1"/>
+      <rect x="60" y="120" width="240" height="75" fill="#cfd6dc"/>
+      <polygon points="60,120 60,88 110,120 110,88 160,120 160,88 210,120 210,88 260,120 260,88 300,120" fill="#5a6169"/>
+      <rect x="320" y="50" width="22" height="145" fill="#5a6169"/>
+      <rect x="320" y="50" width="22" height="10" fill="#3fa7d6"/>
+      <circle cx="331" cy="38" r="10" fill="#fff" opacity=".85"/>
+      <circle cx="348" cy="24" r="8" fill="#fff" opacity=".7"/>
+      <rect x="18" y="130" width="38" height="65" rx="4" fill="#b8c2ca"/>
+      <rect x="70" y="134" width="70" height="12" fill="#3fa7d6" opacity=".6"/>
+      <rect x="220" y="134" width="70" height="12" fill="#3fa7d6" opacity=".6"/>
+      <rect x="150" y="150" width="60" height="45" fill="#2b2f33"/>
+      <rect x="156" y="156" width="48" height="39" fill="#3d444a"/>
+    </symbol>
+
+    <!-- オフィスビル -->
+    <symbol id="s-office" viewBox="0 0 400 240">
+      <rect width="400" height="240" fill="#dbe9f1"/>
+      <rect y="192" width="400" height="48" fill="#9aa5ad"/>
+      <rect x="54" y="96" width="72" height="96" fill="#5a6169"/>
+      <rect x="54" y="96" width="72" height="96" fill="url(#pw)"/>
+      <rect x="252" y="80" width="72" height="112" fill="#7d8890"/>
+      <rect x="252" y="80" width="72" height="112" fill="url(#pw)"/>
+      <rect x="144" y="32" width="90" height="160" fill="#2b2f33"/>
+      <rect x="144" y="32" width="90" height="160" fill="url(#pw)"/>
+      <rect x="187" y="12" width="3" height="20" fill="#3fa7d6"/>
+      <rect x="144" y="32" width="90" height="6" fill="#3fa7d6"/>
+    </symbol>
+
+    <!-- ビル群の線画（ファーストビュー・お問い合わせ用） -->
+    <symbol id="art-city" viewBox="0 0 560 520">
+      <g stroke="#3fa7d6" stroke-opacity=".8" stroke-width="1.5" fill="rgba(63,167,214,.07)">
+        <rect x="48" y="196" width="144" height="324"/>
+        <rect x="216" y="56" width="168" height="464"/>
+        <rect x="408" y="140" width="120" height="380"/>
+        <path d="M300 56V16M284 36H316" fill="none"/>
+        <path d="M0 520H560" fill="none"/>
+      </g>
+      <rect x="48" y="196" width="144" height="324" fill="url(#pg)"/>
+      <rect x="216" y="56" width="168" height="464" fill="url(#pg)"/>
+      <rect x="408" y="140" width="120" height="380" fill="url(#pg)"/>
+    </symbol>
+  </svg>
+
+  <!-- ファーストビュー -->
+  <section class="hero">
+    <svg class="hero-art" viewBox="0 0 560 520" aria-hidden="true"><use href="#art-city"/></svg>
+    <div class="inner">
+      <div class="txt">
+        <p class="sub">AONE CONSTRUCTION</p>
+        <h1>空間を、確かな技術で<br>かたちに。</h1>
+        <p class="lead">店舗・工場・オフィスビルの設計から施工まで。創業40年の実績と一貫体制で、事業の成長を支える空間をつくります。</p>
+        <div class="btns">
+          <a class="btn" href="#contact">お問い合わせ・ご相談</a>
+          <a class="btn line" href="#works">施工事例を見る</a>
+        </div>
+        <div class="chips">
+          <span>SINCE 1985</span>
+          <span>建設業許可（サンプル）</span>
+          <span>一級建築士事務所（サンプル）</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 実績の数字（サンプル） -->
+  <section class="nums">
+    <div class="inner">
+      <ul>
+        <li><b>40<small>年</small></b><span>創業（1985年）</span></li>
+        <li><b>1,200<small>件</small></b><span>施工実績（サンプル）</span></li>
+        <li><b>98<small>%</small></b><span>工期内の引き渡し（サンプル）</span></li>
+        <li><b>60<small>%</small></b><span>リピート・ご紹介（サンプル）</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 事業紹介 -->
+  <section id="service">
+    <div class="inner">
+      <span class="label">SERVICE</span>
+      <h2 class="ttl">事業紹介</h2>
+      <div class="cards">
+        <div class="card">
+          <div class="ph"><span class="badge">STORE</span>
+            <img class="pic" src="https://images.unsplash.com/photo-1754842382582-b643e9af5a27?auto=format&fit=crop&w=1200&q=85" alt="自然光が差し込むモダンな店舗内装" loading="lazy"></div>
+          <div class="body">
+            <h3>店舗・商業施設</h3>
+            <p>飲食店や物販店、クリニックなど、ブランドの世界観を形にする店舗づくりを、設計から内装・施工まで担当します。</p>
+            <a class="go" href="#">詳しく見る →</a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="ph"><span class="badge">FACTORY</span>
+            <img class="pic" src="https://images.unsplash.com/photo-1496247749665-49cf5b1022e9?auto=format&fit=crop&w=1200&q=85" alt="大型工場の内部空間" loading="lazy"></div>
+          <div class="body">
+            <h3>工場・倉庫・物流施設</h3>
+            <p>生産性や安全性、将来の増設まで見据えた施設計画を行います。新築から増改築まで対応します。</p>
+            <a class="go" href="#">詳しく見る →</a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="ph"><span class="badge">OFFICE</span>
+            <img class="pic" src="https://images.unsplash.com/photo-1774953037913-af0cf688491a?auto=format&fit=crop&w=1200&q=85" alt="開放的なオフィスラウンジ" loading="lazy"></div>
+          <div class="body">
+            <h3>オフィス・ビル</h3>
+            <p>新築ビルの建設から、テナント改修、耐震補強まで。稼働を止めない工程計画で進めます。</p>
+            <a class="go" href="#">詳しく見る →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 選ばれる理由 -->
+  <section class="reason">
+    <div class="inner">
+      <span class="label">REASON</span>
+      <h2 class="ttl">選ばれる3つの理由</h2>
+      <ul>
+        <li>
+          <span class="no">01</span>
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 20V9l8-5 8 5v11z"/><path d="M9 20v-6h6v6"/></svg></div>
+          <h3>設計から施工まで一貫対応</h3>
+          <p>窓口を一本化することで、打ち合わせの手間と中間コストを削減。意図が正確に伝わる、スムーズな進行を実現します。</p>
+        </li>
+        <li>
+          <span class="no">02</span>
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div>
+          <h3>徹底した品質・安全管理</h3>
+          <p>現場ごとに専任の管理者を配置し、品質検査と安全パトロールを定期的に実施。確かな品質をお約束します。</p>
+        </li>
+        <li>
+          <span class="no">03</span>
+          <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <h3>工期を守る確かな工程管理</h3>
+          <p>オープン日や稼働開始日に間に合わせる、綿密なスケジュール管理が強みです。進捗も随時ご報告します。</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 施工事例 -->
+  <section class="works" id="works">
+    <div class="inner">
+      <span class="label">WORKS</span>
+      <h2 class="ttl">施工事例</h2>
+      <div class="cards">
+        <div class="card">
+          <div class="ph"><img class="pic" src="https://images.unsplash.com/photo-1772001936267-b6058748eff4?auto=format&fit=crop&w=1200&q=85" alt="ガラス張りの現代的な商業施設内装" loading="lazy"></div>
+          <div class="body">
+            <span class="tag">店舗</span>
+            <h3>カフェ新築工事（サンプル）</h3>
+            <p>木とガラスを活かした、開放的な2階建て店舗。工期4か月。</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="ph"><img class="pic" src="https://images.unsplash.com/photo-1722685652461-df410191410f?auto=format&fit=crop&w=1200&q=85" alt="クレーンが見える建設工事現場" loading="lazy"></div>
+          <div class="body">
+            <span class="tag">工場</span>
+            <h3>食品工場 増築工事（サンプル）</h3>
+            <p>稼働を止めずに進めた、延床面積2,400㎡の増築工事。</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="ph"><img class="pic" src="https://images.unsplash.com/photo-1778961419928-2968ddd57c05?auto=format&fit=crop&w=1200&q=85" alt="ガラスとレンガを組み合わせたオフィスビル" loading="lazy"></div>
+          <div class="body">
+            <span class="tag">オフィス</span>
+            <h3>自社ビル 改修工事（サンプル）</h3>
+            <p>耐震補強と内装リニューアルを同時に実施した改修事例。</p>
+          </div>
+        </div>
+      </div>
+      <div class="more"><a class="btn" href="#">施工事例をもっと見る</a></div>
+    </div>
+  </section>
+
+  <!-- ご依頼の流れ -->
+  <section class="flow">
+    <div class="inner">
+      <span class="label">FLOW</span>
+      <h2 class="ttl">ご相談から引き渡しまで</h2>
+      <ol>
+        <li><h3>お問い合わせ</h3><p>お電話またはフォームから、お気軽にご連絡ください。</p></li>
+        <li><h3>ヒアリング・現地調査</h3><p>ご要望と敷地の状況を詳しく確認します。</p></li>
+        <li><h3>プラン・お見積り</h3><p>設計プランと概算費用、工期をご提案します。</p></li>
+        <li><h3>ご契約・施工</h3><p>専任の担当者が、品質・安全・工程を管理します。</p></li>
+        <li><h3>引き渡し・アフター</h3><p>完成後も定期点検で、長くお付き合いします。</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- お問い合わせ -->
+  <section class="contact" id="contact">
+    <svg class="c-art" viewBox="0 0 560 520" aria-hidden="true"><use href="#art-city"/></svg>
+    <div class="inner">
+      <span class="label">CONTACT</span>
+      <h2 class="ttl">まずはお気軽にご相談ください</h2>
+      <p class="lead">新築・増築・改修のご相談、概算のお見積りなど、お客様の状況に合わせてご提案します。</p>
+      <a class="tel" href="tel:0000000000">TEL 000-0000-0000</a>
+      <span class="tel-note">受付時間：平日 8:30〜17:30（サンプル）</span>
+      <a class="btn" href="#">お問い合わせフォームへ</a>
+    </div>
+  </section>
+
+  <!-- 会社情報 -->
+  <div class="info">
+    <div class="inner">
+      <p><b>株式会社 青嶺建設（架空の会社・サンプル）</b><br>
+      〒000-0000 ○○県○○市○○町0-0-0　TEL 000-0000-0000</p>
+    </div>
+  </div>
+
+</div>
+</body> </html>
